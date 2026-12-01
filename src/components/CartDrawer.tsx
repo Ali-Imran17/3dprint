@@ -174,11 +174,11 @@ export function CartDrawer() {
 
             <div className="mt-3 flex flex-col gap-2">
               <Link
-                href="/quote?mode=order"
+                href="/checkout"
                 onClick={closeCart}
                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#111827] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0066CC] transition-colors"
               >
-                Proceed to Checkout / LPO
+                Proceed to Checkout
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <button
