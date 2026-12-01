@@ -86,7 +86,7 @@ export default function ServicesPage() {
               Unable to Find what you&apos;re looking for? Email us at{" "}
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="font-bold text-[#0066CC] hover:underline"
+                className="font-bold text-[#111827] hover:text-[#0066CC] hover:underline transition-colors"
               >
                 {SITE_CONFIG.email}
               </a>
@@ -107,7 +107,7 @@ export default function ServicesPage() {
             </h2>
             <Link
               href="/quote"
-              className="text-xs font-bold uppercase tracking-wider text-[#0066CC] hover:underline"
+              className="text-xs font-bold uppercase tracking-wider text-[#111827] hover:text-[#0066CC] hover:underline transition-colors"
             >
               Upload CAD for NDA Quote →
             </Link>
@@ -123,7 +123,7 @@ export default function ServicesPage() {
                   <span className="rounded bg-[#111827] px-2 py-0.5 text-[11px] font-extrabold uppercase text-white">
                     {proc.code}
                   </span>
-                  <span className="text-[11px] font-bold text-[#0066CC]">
+                  <span className="text-[11px] font-bold text-neutral-600">
                     {proc.turnaround}
                   </span>
                 </div>
@@ -139,7 +139,7 @@ export default function ServicesPage() {
 
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
             <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#0066CC]" />
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#111827]" />
               <div>
                 <h3 className="text-xs font-bold uppercase text-[#111827]">
                   Enterprise NDA Security
@@ -150,7 +150,7 @@ export default function ServicesPage() {
               </div>
             </div>
             <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4">
-              <Ruler className="mt-0.5 h-5 w-5 shrink-0 text-[#0066CC]" />
+              <Ruler className="mt-0.5 h-5 w-5 shrink-0 text-[#111827]" />
               <div>
                 <h3 className="text-xs font-bold uppercase text-[#111827]">
                   Metrology 3D Scanning
@@ -161,7 +161,7 @@ export default function ServicesPage() {
               </div>
             </div>
             <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4">
-              <Layers className="mt-0.5 h-5 w-5 shrink-0 text-[#0066CC]" />
+              <Layers className="mt-0.5 h-5 w-5 shrink-0 text-[#111827]" />
               <div>
                 <h3 className="text-xs font-bold uppercase text-[#111827]">
                   Finishing &amp; Assembly

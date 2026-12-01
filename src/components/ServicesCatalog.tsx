@@ -124,7 +124,7 @@ export function ServicesCatalog() {
             <button
               type="button"
               onClick={clearAll}
-              className="rounded-full bg-[#F5F7FA] px-2.5 py-1 font-semibold text-[#0066CC] hover:bg-slate-200 transition-colors"
+              className="rounded-full bg-[#F5F7FA] px-2.5 py-1 font-semibold text-[#111827] hover:bg-[#0066CC] hover:text-white transition-colors"
             >
               Clear Filters ×
             </button>
@@ -162,7 +162,7 @@ export function ServicesCatalog() {
               <button
                 type="button"
                 onClick={clearAll}
-                className="mt-4 rounded-lg bg-[#0066CC] px-4 py-2 text-xs font-bold text-white"
+                className="mt-4 rounded-lg bg-[#111827] px-4 py-2 text-xs font-bold text-white hover:bg-[#0066CC] transition-colors"
               >
                 Reset Filters
               </button>
@@ -183,7 +183,7 @@ export function ServicesCatalog() {
                       sizes="(max-width: 640px) 100vw, 320px"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
-                    <span className="absolute right-0 top-3 bg-[#DC2626] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm">
+                    <span className="absolute right-0 top-3 bg-[#111827] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm">
                       {item.badge}
                     </span>
                   </div>
@@ -205,7 +205,7 @@ export function ServicesCatalog() {
                           {Array.from({ length: 5 }).map((_, idx) => (
                             <Star
                               key={idx}
-                              className="h-3.5 w-3.5 fill-[#0066CC] text-[#0066CC]"
+                              className="h-3.5 w-3.5 fill-[#111827] text-[#111827]"
                             />
                           ))}
                         </span>
@@ -218,7 +218,7 @@ export function ServicesCatalog() {
 
                       <Link
                         href={item.href}
-                        className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-[#111827] transition-all duration-200 group-hover:border-[#0066CC] group-hover:bg-[#0066CC] group-hover:text-white"
+                        className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-[#111827] px-4 py-2.5 text-xs font-bold text-white transition-all duration-200 hover:bg-[#0066CC] group-hover:bg-[#0066CC]"
                       >
                         <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
                         {item.ctaLabel}
@@ -240,7 +240,7 @@ export function ServicesCatalog() {
               <button
                 type="button"
                 onClick={clearAll}
-                className="text-xs font-semibold text-[#0066CC] hover:underline"
+                className="text-xs font-semibold text-neutral-600 hover:text-[#0066CC] hover:underline"
               >
                 Clear all
               </button>
@@ -257,7 +257,7 @@ export function ServicesCatalog() {
                     type="checkbox"
                     checked={brandFilter}
                     onChange={(e) => setBrandFilter(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-[#0066CC]"
+                    className="h-4 w-4 rounded border-slate-300 accent-[#111827]"
                   />
                   3DPRINTU.AE
                 </span>
@@ -277,7 +277,7 @@ export function ServicesCatalog() {
                     setMinPrice(55);
                     setMaxPrice(500);
                   }}
-                  className="text-[11px] font-semibold text-[#0066CC] hover:underline"
+                  className="text-[11px] font-semibold text-neutral-600 hover:text-[#0066CC] hover:underline"
                 >
                   Clear
                 </button>
@@ -309,7 +309,7 @@ export function ServicesCatalog() {
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
                 aria-label="Price ceiling slider"
-                className="mt-3 w-full accent-[#0066CC]"
+                className="mt-3 w-full accent-[#111827]"
               />
               <div className="mt-1 flex justify-between text-[11px] text-slate-500 tabular-nums">
                 <span>AED 55</span>
@@ -328,7 +328,7 @@ export function ServicesCatalog() {
                     type="checkbox"
                     checked={inStockOnly}
                     onChange={(e) => setInStockOnly(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-[#0066CC]"
+                    className="h-4 w-4 rounded border-slate-300 accent-[#111827]"
                   />
                   In stock (Dubai)
                 </span>

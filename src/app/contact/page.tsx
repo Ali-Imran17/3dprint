@@ -58,7 +58,7 @@ export default function ContactPage() {
                     href="https://maps.google.com/?q=3DPRINT+UAE+Al-Quoz+Industrial+Area+1+Dubai"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-[#0066CC] hover:underline"
+                    className="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-[#111827] hover:text-[#0066CC] hover:underline transition-colors"
                   >
                     Get directions
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

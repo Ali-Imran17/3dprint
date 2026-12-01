@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { CATEGORIES, getCategoryBySlug } from "@/data/categories";
 import { getProductsByCategory } from "@/data/products";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductCatalogBrowser } from "@/components/ProductCatalogBrowser";
 import { TrustPillars } from "@/components/TrustPillars";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_CONFIG } from "@/data/site";
@@ -117,23 +117,12 @@ export default async function CategoryPage({ params }: Props) {
       {/* Product Cluster Grid */}
       <section className="bg-[#F5F7FA] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex items-center justify-between">
-            <h2 className="text-lg font-extrabold uppercase tracking-tight text-[#111827]">
-              Showing {items.length} Curated {category.name}
-            </h2>
-            <Link
-              href="/quote"
-              className="text-xs font-bold uppercase tracking-wider text-[#0066CC] hover:underline"
-            >
-              Need B2B Bulk Quote? →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {items.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          <ProductCatalogBrowser
+            products={items}
+            heading={`Curated ${category.name}`}
+            rightActionHref="/quote"
+            rightActionLabel="Need B2B Bulk Quote? →"
+          />
 
           {/* Related Category Clusters for Internal SEO Linking */}
           <div className="mt-14 border-t border-slate-200 pt-10">

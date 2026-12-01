@@ -58,8 +58,8 @@ export function PolicyPageLayout({
                 href={item.href}
                 className={`transition-colors ${
                   active
-                    ? "font-bold text-[#111827] underline decoration-[#0066CC] decoration-2 underline-offset-8"
-                    : "text-[#0066CC] hover:underline"
+                    ? "font-bold text-[#111827] underline decoration-[#111827] decoration-2 underline-offset-8"
+                    : "text-neutral-600 hover:text-[#0066CC] hover:underline"
                 }`}
               >
                 {item.label}

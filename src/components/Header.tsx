@@ -41,7 +41,7 @@ export function Header() {
                   <Link
                     href="/#categories"
                     onClick={() => setProductsMenuOpen(false)}
-                    className="text-xs font-semibold text-[#0066CC] hover:underline"
+                    className="text-xs font-semibold text-[#111827] hover:text-[#0066CC] hover:underline transition-colors"
                   >
                     All 9 Categories
                   </Link>
@@ -100,7 +100,7 @@ export function Header() {
             type="button"
             onClick={openCart}
             aria-label="Open shopping cart"
-            className="relative inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-[#F5F7FA] px-3 text-sm font-semibold text-slate-800 hover:border-slate-300 hover:text-[#0066CC] transition-colors"
+            className="relative inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-[#F5F7FA] px-3 text-sm font-semibold text-slate-800 hover:border-[#0066CC] hover:text-[#0066CC] transition-colors"
           >
             <ShoppingBag className="h-4 w-4" />
             <span className="hidden sm:inline">Cart</span>
@@ -111,7 +111,7 @@ export function Header() {
 
           <Link
             href="/quote"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-[#0066CC] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-[#2563EB] transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-[#111827] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-[#0066CC] transition-colors"
           >
             3D Printing Quote
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -164,7 +164,7 @@ export function Header() {
               <Link
                 href="/quote"
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0066CC] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#111827] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0066CC] transition-colors"
               >
                 3D Printing Quote
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

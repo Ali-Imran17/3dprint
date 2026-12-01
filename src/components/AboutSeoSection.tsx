@@ -36,7 +36,7 @@ export function AboutSeoSection() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800 transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0066CC] transition-colors"
             >
               Explore 3D Printing Services
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

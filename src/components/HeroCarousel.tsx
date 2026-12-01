@@ -116,10 +116,10 @@ export function HeroCarousel() {
               {current.subheadline}
             </p>
 
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-100">
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-neutral-200">
               {current.highlights.map((item) => (
                 <li key={item} className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#3B82F6]" aria-hidden="true" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-neutral-300" aria-hidden="true" />
                   {item}
                 </li>
               ))}
@@ -128,14 +128,14 @@ export function HeroCarousel() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href={current.primaryCta.href}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#0066CC] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-[#2563EB] transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#111827] shadow-sm hover:bg-[#0066CC] hover:text-white transition-colors"
               >
                 {current.primaryCta.label}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href={current.secondaryCta.href}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-500 bg-slate-900/75 px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:border-slate-300 hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg border border-neutral-500 bg-[#111827]/85 px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:border-[#0066CC] hover:bg-[#0066CC] transition-colors"
               >
                 {current.secondaryCta.label}
               </Link>
@@ -152,7 +152,7 @@ export function HeroCarousel() {
                   onClick={() => setActive(idx)}
                   aria-label={`Show slide ${idx + 1}: ${s.headline}`}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
-                    idx === active ? "w-7 bg-[#2563EB]" : "w-2.5 bg-slate-500 hover:bg-slate-300"
+                    idx === active ? "w-7 bg-white hover:bg-[#0066CC]" : "w-2.5 bg-neutral-500 hover:bg-[#0066CC]"
                   }`}
                 />
               ))}
@@ -164,7 +164,7 @@ export function HeroCarousel() {
                   setActive((prev) => (prev - 1 + SLIDES.length) % SLIDES.length)
                 }
                 aria-label="Previous slide"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-slate-500 hover:text-white transition-colors"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-700 bg-[#111827]/85 text-neutral-200 hover:border-[#0066CC] hover:bg-[#0066CC] hover:text-white transition-colors"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -172,7 +172,7 @@ export function HeroCarousel() {
                 type="button"
                 onClick={() => setActive((prev) => (prev + 1) % SLIDES.length)}
                 aria-label="Next slide"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-slate-500 hover:text-white transition-colors"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-700 bg-[#111827]/85 text-neutral-200 hover:border-[#0066CC] hover:bg-[#0066CC] hover:text-white transition-colors"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>

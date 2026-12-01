@@ -36,7 +36,7 @@ export function AddToCartButton({ product }: { product: Product }) {
       <button
         type="button"
         onClick={() => addToCart(product, qty)}
-        className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[#0066CC] px-6 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-[#2563EB] transition-colors"
+        className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[#111827] px-6 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-[#0066CC] transition-colors"
       >
         <ShoppingCart className="h-4 w-4" />
         {product.badge === "PRE-ORDER" ? "Reserve Pre-Order" : "Add to Cart"}

@@ -62,38 +62,38 @@ export function ReviewsCarousel() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-md bg-[#0066CC]/10 px-2.5 py-1 text-[11px] font-bold text-[#0066CC]">
+                  <span className="rounded-md bg-neutral-100 px-2.5 py-1 text-[11px] font-bold text-[#111827]">
                     {review.highlight}
                   </span>
-                  <Quote className="h-4 w-4 text-slate-300" aria-hidden="true" />
+                  <Quote className="h-4 w-4 text-neutral-300" aria-hidden="true" />
                 </div>
 
                 <div className="mt-4 flex items-center gap-0.5" aria-label={`${review.rating} out of 5 stars`}>
                   {Array.from({ length: review.rating }).map((_, idx) => (
                     <Star
                       key={idx}
-                      className="h-4 w-4 fill-[#F59E0B] text-[#F59E0B]"
+                      className="h-4 w-4 fill-[#111827] text-[#111827]"
                       aria-hidden="true"
                     />
                   ))}
                 </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-slate-700">
+                <p className="mt-3 text-sm leading-relaxed text-neutral-700">
                   &ldquo;{review.quote}&rdquo;
                 </p>
               </div>
 
-              <div className="mt-6 border-t border-slate-100 pt-4">
+              <div className="mt-6 border-t border-neutral-100 pt-4">
                 <p className="text-sm font-bold text-[#111827]">{review.name}</p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-neutral-500">
                   {review.role} — {review.company}
                 </p>
-                <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-400">
+                <div className="mt-1.5 flex items-center justify-between text-[11px] text-neutral-400">
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3 w-3 text-[#0066CC]" aria-hidden="true" />
+                    <MapPin className="h-3 w-3 text-neutral-600" aria-hidden="true" />
                     {review.location}
                   </span>
-                  <span className="font-medium text-emerald-700">{review.verifiedTag}</span>
+                  <span className="font-medium text-neutral-600">{review.verifiedTag}</span>
                 </div>
               </div>
             </article>

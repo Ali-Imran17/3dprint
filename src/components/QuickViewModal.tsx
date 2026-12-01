@@ -1,29 +1,23 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { X, Check, ShoppingCart, ArrowRight } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatAED } from "@/lib/format";
+import { useModalLock } from "@/lib/useModalLock";
 
 export function QuickViewModal() {
   const { quickViewProduct, setQuickViewProduct, addToCart } = useCart();
 
-  useEffect(() => {
-    if (!quickViewProduct) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setQuickViewProduct(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [quickViewProduct, setQuickViewProduct]);
+  useModalLock(Boolean(quickViewProduct), () => setQuickViewProduct(null));
 
   if (!quickViewProduct) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center overscroll-contain bg-slate-950/60 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label={quickViewProduct.name}
@@ -54,13 +48,13 @@ export function QuickViewModal() {
 
         <div className="flex flex-col justify-between p-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0066CC]">
+            <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">
               {quickViewProduct.brand} • {quickViewProduct.categoryName}
             </p>
             <h3 className="mt-1.5 text-xl font-extrabold text-[#111827]">
               {quickViewProduct.name}
             </h3>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-neutral-500">
               SKU: {quickViewProduct.sku} • {quickViewProduct.deliveryEstimate}
             </p>
 
@@ -69,20 +63,20 @@ export function QuickViewModal() {
                 {formatAED(quickViewProduct.price)}
               </span>
               {quickViewProduct.compareAtPrice && (
-                <span className="text-sm text-slate-400 line-through tabular-nums">
+                <span className="text-sm text-neutral-400 line-through tabular-nums">
                   {formatAED(quickViewProduct.compareAtPrice)}
                 </span>
               )}
             </div>
 
-            <p className="mt-3 text-xs leading-relaxed text-slate-600">
+            <p className="mt-3 text-xs leading-relaxed text-neutral-600">
               {quickViewProduct.description}
             </p>
 
             <ul className="mt-4 space-y-1.5">
               {quickViewProduct.highlights.map((h) => (
-                <li key={h} className="flex items-start gap-2 text-xs text-slate-700">
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0066CC]" />
+                <li key={h} className="flex items-start gap-2 text-xs text-neutral-700">
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#111827]" />
                   <span>{h}</span>
                 </li>
               ))}
@@ -97,7 +91,7 @@ export function QuickViewModal() {
                 setQuickViewProduct(null);
                 addToCart(p, 1);
               }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0066CC] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#2563EB]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#111827] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0066CC] transition-colors"
             >
               <ShoppingCart className="h-4 w-4" />
               Add to Cart

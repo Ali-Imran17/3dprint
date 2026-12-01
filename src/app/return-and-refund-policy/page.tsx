@@ -84,13 +84,13 @@ export default function ReturnAndRefundPolicyPage() {
         <ul className="mt-2 space-y-1.5">
           <li>
             Email:{" "}
-            <a href={`mailto:${SITE_CONFIG.email}`} className="font-bold text-[#0066CC] hover:underline">
+            <a href={`mailto:${SITE_CONFIG.email}`} className="font-bold text-[#111827] hover:text-[#0066CC] hover:underline transition-colors">
               {SITE_CONFIG.email}
             </a>
           </li>
           <li>
             Phone/WhatsApp:{" "}
-            <a href="tel:+97142660321" className="font-bold text-[#0066CC] hover:underline tabular-nums">
+            <a href="tel:+97142660321" className="font-bold text-[#111827] hover:text-[#0066CC] hover:underline tabular-nums transition-colors">
               {SITE_CONFIG.phoneLandline}
             </a>
           </li>

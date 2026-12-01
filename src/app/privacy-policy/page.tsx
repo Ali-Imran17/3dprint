@@ -66,7 +66,7 @@ export default function PrivacyPolicyPage() {
         <h2 className="text-lg font-extrabold text-[#111827]">6. Contact</h2>
         <p className="mt-2.5">
           For privacy inquiries, email us at{" "}
-          <a href={`mailto:${SITE_CONFIG.email}`} className="font-bold text-[#0066CC] hover:underline">
+          <a href={`mailto:${SITE_CONFIG.email}`} className="font-bold text-[#111827] hover:text-[#0066CC] hover:underline transition-colors">
             {SITE_CONFIG.email}
           </a>
           .

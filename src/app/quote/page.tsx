@@ -26,7 +26,7 @@ export default function QuotePage() {
                 Request a 3D Printing &amp; Prototyping Quote
               </h1>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-3 py-1 text-xs font-bold text-[#111827]">
               <ShieldCheck className="h-4 w-4" />
               NDA-Protected Dubai Studio
             </span>
@@ -34,7 +34,7 @@ export default function QuotePage() {
 
           {submitted ? (
             <div className="py-10 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-neutral-100 text-[#111827]">
                 <CheckCircle2 className="h-8 w-8" />
               </div>
               <h2 className="mt-4 text-xl font-extrabold text-[#111827]">
@@ -46,7 +46,7 @@ export default function QuotePage() {
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="mt-6 rounded-lg bg-[#0066CC] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#2563EB]"
+                className="mt-6 rounded-lg bg-[#111827] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0066CC] transition-colors"
               >
                 Submit Another Request
               </button>
@@ -158,7 +158,7 @@ export default function QuotePage() {
                 </span>
                 <label className="mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-[#F5F7FA] p-6 text-center hover:border-[#0066CC] transition-colors">
                   {fileName ? (
-                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0066CC]">
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#111827]">
                       <FileCode2 className="h-5 w-5" />
                       {fileName}
                     </span>
@@ -200,7 +200,7 @@ export default function QuotePage() {
                   type="checkbox"
                   checked={ndaRequired}
                   onChange={(e) => setNdaRequired(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-[#0066CC]"
+                  className="h-4 w-4 rounded border-slate-300 accent-[#111827]"
                 />
                 <label htmlFor="q-nda" className="text-xs font-medium text-slate-700">
                   Include standard Enterprise Mutual NDA protection before file review
@@ -209,7 +209,7 @@ export default function QuotePage() {
 
               <button
                 type="submit"
-                className="w-full rounded-lg bg-[#0066CC] px-6 py-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-[#2563EB] transition-colors"
+                className="w-full rounded-lg bg-[#111827] px-6 py-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-[#0066CC] transition-colors"
               >
                 Submit Quote Request (AED)
               </button>

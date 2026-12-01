@@ -8,10 +8,13 @@ import { useCart } from "@/context/CartContext";
 import { PRODUCTS } from "@/data/products";
 import { CATEGORIES } from "@/data/categories";
 import { formatAED } from "@/lib/format";
+import { useModalLock } from "@/lib/useModalLock";
 
 export function SearchModal() {
   const { isSearchOpen, closeSearch } = useCart();
   const [query, setQuery] = useState("");
+
+  useModalLock(isSearchOpen, closeSearch);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -30,12 +33,16 @@ export function SearchModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/60 px-4 pt-16 backdrop-blur-[2px]"
+      onClick={closeSearch}
+      className="fixed inset-0 z-50 flex items-start justify-center overscroll-contain bg-slate-950/60 px-4 pt-16 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label="Search 3DPRINTU.AE"
     >
-      <div className="w-full max-w-2xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="animate-fade-slide-up w-full max-w-2xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl"
+      >
         <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3.5">
           <Search className="h-5 w-5 text-slate-400" />
           <input
@@ -109,7 +116,7 @@ export function SearchModal() {
                       <p className="text-sm font-bold text-[#111827] tabular-nums">
                         {formatAED(product.price)}
                       </p>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0066CC]">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-600 group-hover:text-[#0066CC]">
                         View <ArrowRight className="h-3 w-3" />
                       </span>
                     </div>

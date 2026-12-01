@@ -52,7 +52,7 @@ export default function BrandsPage() {
                       <h2 className="text-2xl font-extrabold uppercase tracking-tight text-[#111827]">
                         {brand.name}
                       </h2>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#0066CC]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#0066CC]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-neutral-200/80 px-2.5 py-0.5 text-[11px] font-bold text-[#111827]">
                         <ShieldCheck className="h-3.5 w-3.5" />
                         {brand.origin}
                       </span>
@@ -66,7 +66,7 @@ export default function BrandsPage() {
                   </div>
                   <Link
                     href="/quote"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#111827] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#111827] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0066CC] transition-colors"
                   >
                     Request Fleet / B2B Pricing
                     <ArrowRight className="h-3.5 w-3.5" />

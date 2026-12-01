@@ -21,7 +21,7 @@ export function BrandStrip() {
           </div>
           <Link
             href="/brands"
-            className="text-xs font-bold uppercase tracking-wider text-[#0066CC] hover:underline"
+            className="text-xs font-bold uppercase tracking-wider text-[#111827] hover:text-[#0066CC] hover:underline transition-colors"
           >
             View All 10 Brands →
           </Link>
@@ -33,7 +33,7 @@ export function BrandStrip() {
               <Link
                 href={`/brands#${brand.slug}`}
                 aria-label={`${brand.name} — ${brand.origin}`}
-                className="group flex min-h-[128px] flex-col items-center justify-between rounded-xl border border-slate-200 bg-white p-5 text-center shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#0066CC] hover:shadow-[0_12px_28px_-8px_rgba(0,102,204,0.18)]"
+                className="group flex min-h-[124px] items-center justify-center rounded-xl border border-slate-200 bg-white p-6 text-center shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#0066CC] hover:shadow-[0_12px_28px_-8px_rgba(0,102,204,0.18)]"
               >
                 <div className="flex h-16 w-full items-center justify-center px-2">
                   <Image
@@ -45,9 +45,6 @@ export function BrandStrip() {
                     className="max-h-14 w-auto max-w-full object-contain opacity-90 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"
                   />
                 </div>
-                <span className="mt-2 inline-block text-[11px] font-semibold uppercase tracking-wider text-slate-400 group-hover:text-[#0066CC] transition-colors">
-                  {brand.badge}
-                </span>
               </Link>
             </li>
           ))}

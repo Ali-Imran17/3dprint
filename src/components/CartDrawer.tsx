@@ -6,6 +6,7 @@ import Link from "next/link";
 import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, ShieldCheck } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatAED } from "@/lib/format";
+import { useModalLock } from "@/lib/useModalLock";
 
 export function CartDrawer() {
   const {
@@ -18,22 +19,28 @@ export function CartDrawer() {
     subtotal,
   } = useCart();
 
+  useModalLock(isCartOpen, closeCart);
+
   if (!isCartOpen) return null;
 
   const estimatedVat = Math.round(subtotal * 0.05);
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-[2px]"
+      onClick={closeCart}
+      className="fixed inset-0 z-50 flex justify-end overscroll-contain bg-slate-950/50 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label="Shopping Cart"
     >
-      <div className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+      >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="h-5 w-5 text-[#0066CC]" />
+            <ShoppingBag className="h-5 w-5 text-[#111827]" />
             <h2 className="text-base font-bold uppercase tracking-wide text-[#111827]">
               Your Cart
             </h2>
@@ -62,7 +69,7 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={closeCart}
-                className="mt-5 rounded-lg bg-[#0066CC] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#2563EB]"
+                className="mt-5 rounded-lg bg-[#111827] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0066CC] transition-colors"
               >
                 Explore Hardware
               </button>
@@ -161,7 +168,7 @@ export function CartDrawer() {
             </div>
 
             <div className="mt-3 flex items-center gap-1.5 text-[11px] text-slate-500">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#0066CC]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#111827]" />
               Ready for Ecwid Checkout • B2B LPO &amp; GCC Shipping Supported
             </div>
 
@@ -169,7 +176,7 @@ export function CartDrawer() {
               <Link
                 href="/quote?mode=order"
                 onClick={closeCart}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0066CC] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#2563EB] transition-colors"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#111827] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0066CC] transition-colors"
               >
                 Proceed to Checkout / LPO
                 <ArrowRight className="h-4 w-4" />

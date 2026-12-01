@@ -138,10 +138,8 @@ export default async function ProductPage({ params }: Props) {
                 {product.badge && (
                   <span
                     className={`absolute left-4 top-4 rounded px-3 py-1 text-xs font-extrabold uppercase tracking-wider ${
-                      product.badge === "SALE"
-                        ? "bg-[#DC2626] text-white"
-                        : product.badge === "PRE-ORDER"
-                        ? "bg-[#F59E0B] text-[#111827]"
+                      product.badge === "PRE-ORDER"
+                        ? "bg-neutral-200 text-[#111827]"
                         : "bg-[#111827] text-white"
                     }`}
                   >
@@ -154,11 +152,11 @@ export default async function ProductPage({ params }: Props) {
             {/* Details */}
             <div className="lg:col-span-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0066CC]">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                   {product.brand} • SKU {product.sku}
                 </span>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 tabular-nums">
-                  <Star className="h-4 w-4 fill-[#F59E0B] text-[#F59E0B]" />
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-700 tabular-nums">
+                  <Star className="h-4 w-4 fill-[#111827] text-[#111827]" />
                   {product.rating.toFixed(1)} ({product.reviewCount} verified reviews)
                 </span>
               </div>
@@ -167,38 +165,38 @@ export default async function ProductPage({ params }: Props) {
                 {product.name}
               </h1>
 
-              <p className="mt-2 text-sm font-medium text-slate-500">
+              <p className="mt-2 text-sm font-medium text-neutral-500">
                 {product.shortSpec}
               </p>
 
               {/* Pricing Block */}
-              <div className="mt-6 flex flex-wrap items-baseline gap-3 rounded-xl border border-slate-200 bg-[#F5F7FA] p-4">
+              <div className="mt-6 flex flex-wrap items-baseline gap-3 rounded-xl border border-neutral-200 bg-[#F5F7FA] p-4">
                 <span className="text-3xl font-extrabold text-[#111827] tabular-nums">
                   {formatAED(product.price)}
                 </span>
                 {product.compareAtPrice && (
-                  <span className="text-base text-slate-400 line-through tabular-nums">
+                  <span className="text-base text-neutral-400 line-through tabular-nums">
                     {formatAED(product.compareAtPrice)}
                   </span>
                 )}
                 {discount !== null && (
-                  <span className="rounded bg-[#DC2626] px-2 py-0.5 text-xs font-bold text-white tabular-nums">
+                  <span className="rounded bg-[#111827] px-2 py-0.5 text-xs font-bold text-white tabular-nums">
                     Save {discount}%
                   </span>
                 )}
-                <span className="ml-auto text-xs font-semibold text-emerald-700">
+                <span className="ml-auto text-xs font-semibold text-neutral-700">
                   {product.stockStatus}
                 </span>
               </div>
 
-              <p className="mt-5 text-sm leading-relaxed text-slate-600">
+              <p className="mt-5 text-sm leading-relaxed text-neutral-600">
                 {product.description}
               </p>
 
               <ul className="mt-5 space-y-2">
                 {product.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-2.5 text-sm text-slate-700">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0066CC]" />
+                  <li key={h} className="flex items-start gap-2.5 text-sm text-neutral-700">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#111827]" />
                     <span>{h}</span>
                   </li>
                 ))}
@@ -257,16 +255,16 @@ export default async function ProductPage({ params }: Props) {
                 <ul className="mt-4 space-y-2.5 text-xs text-slate-700">
                   {product.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0066CC]" />
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#111827]" />
                       <span>{item}</span>
                     </li>
                   ))}
                   <li className="flex items-start gap-2">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0066CC]" />
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#111827]" />
                     <span>Direct Al-Quoz showroom pickup or express UAE &amp; GCC courier</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0066CC]" />
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#111827]" />
                     <span>Authorized {product.brand} regional warranty &amp; spares</span>
                   </li>
                 </ul>
